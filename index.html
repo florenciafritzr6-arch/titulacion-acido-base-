@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Experimento ácido-base - Florencia F.; Angela O.</title>
+  <style>
+    :root{
+      --blue-600: #1e88e5;
+      --blue-400: #64b5f6;
+      --bg: linear-gradient(135deg,#b7d9ff 0%, #eaf6ff 35%, #ffffff 100%);
+      --glass-bg: rgba(255, 255, 255, 0.35);
+      --glass-border: rgba(255, 255, 255, 0.55);
+      --text: #0b0b0b;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, Arial, Helvetica, sans-serif;color:var(--text)}
+
+    body{
+      background:var(--bg);
+      backdrop-filter:blur(6px);
+      padding:40px 20px;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+    }
+
+    .page{
+      width:100%;
+      max-width:950px;
+      background:var(--glass-bg);
+      border:1px solid var(--glass-border);
+      border-radius:22px;
+      box-shadow:0 12px 40px rgba(30, 88, 150, 0.18);
+      padding:32px;
+      backdrop-filter:blur(10px);
+    }
+
+    header{text-align:center;margin-bottom:26px}
+    h1{margin:0;font-size:34px;font-weight:800;letter-spacing:0.3px;color:#0a0a0a}
+    .byline{font-size:15px;color:#222;margin-top:6px}
+
+    .flow{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:32px;
+    }
+
+    .node{
+      width:92%;
+      max-width:760px;
+      background:var(--glass-bg);
+      border:1.6px solid var(--glass-border);
+      border-radius:20px;
+      padding:22px 24px;
+      backdrop-filter:blur(8px);
+      box-shadow:0 10px 32px rgba(30, 88, 150, 0.15);
+      position:relative;
+    }
+
+    .node .title{
+      font-size:20px;
+      font-weight:700;
+      margin-bottom:10px;
+      color:#0b0b0b;
+    }
+    .node ul{margin:0;padding-left:20px;font-size:15px}
+
+    .node::after{
+      content:"";
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:-26px;
+      width:0;height:0;
+      border-left:13px solid transparent;
+      border-right:13px solid transparent;
+      border-top:26px solid var(--blue-600);
+      filter:drop-shadow(0px 3px 3px rgba(0,0,0,0.15));
+    }
+
+    .node:last-child::after{display:none}
+
+    .node.start{
+      background:rgba(255,255,255,0.55);
+      border:1.8px solid #ffffff77;
+      box-shadow:0 12px 30px rgba(0,0,0,0.12);
+    }
+
+    .node.end{
+      background:rgba(255,255,255,0.55);
+      border:1.8px solid #ffffff77;
+      box-shadow:0 12px 30px rgba(0,0,0,0.12);
+    }
+
+    footer{text-align:center;margin-top:26px;font-size:13px;color:#333}
+
+    @media (max-width:640px){
+      h1{font-size:26px}
+      .node{padding:18px;border-radius:16px}
+      .node::after{bottom:-20px;border-left:11px solid transparent;border-right:11px solid transparent;border-top:20px solid var(--blue-600)}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1 style="font-size:42px; font-weight:800; margin-bottom:10px;">Experimento Ácido‑Base</h1>
+      <div class="byline" style="font-size:18px;">por Florencia F. & Angela O.</div>
+      <div style="margin-top:12px; font-size:16px; color:#0b0b0b; font-weight:600;">Profesora: Carolina Guerra</div>
+
+      <!-- Portada decorativa -->
+      <div style="margin-top:30px; background:rgba(255,255,255,0.45); backdrop-filter:blur(8px); padding:32px; border-radius:20px; border:1.5px solid rgba(255,255,255,0.6); box-shadow:0 12px 40px rgba(30,88,150,0.18); max-width:760px; margin-left:auto; margin-right:auto;">
+        <h2 style="text-align:center; margin:0; font-size:28px; font-weight:700; color:#0a0a0a;">Análisis de Acidez y Neutralización</h2>
+        <p style="text-align:center; margin-top:10px; font-size:16px; color:#0a0a0a;">Determinación de pH, preparación de soluciones y titulación ácido‑base</p>
+
+        <!-- Dibujos decorativos estilo químico -->
+        <div style="display:flex; justify-content:center; gap:40px; margin-top:24px;">
+          <div style="width:80px; height:80px; border-radius:20px; background:rgba(255,255,255,0.55); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,0.55); display:flex; align-items:center; justify-content:center; font-size:40px;">⚗️</div>
+          <div style="width:80px; height:80px; border-radius:20px; background:rgba(255,255,255,0.55); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,0.55); display:flex; align-items:center; justify-content:center; font-size:40px;">🔬</div>
+          <div style="width:80px; height:80px; border-radius:20px; background:rgba(255,255,255,0.55); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,0.55); display:flex; align-items:center; justify-content:center; font-size:40px;">💧</div>
+        </div>
+
+        <p style="text-align:center; margin-top:20px; font-size:15px; color:#0b0b0b;">Colegio Nahuelcura de Machalí — Departamento de Ciencias</p>
+      </div>
+    </header>
+
+    <main class="flow" aria-label="Diagrama de flujo del práctico acido-base">
+
+      <div class="node start">
+        <div class="title">Inicio del práctico</div>
+      </div>
+
+      <div class="node">
+        <div class="title">Materiales</div>
+        <ul>
+          <li>Vasos precipitados de 100 y 250 mL</li>
+          <li>1 pipeta graduada</li>
+          <li>1 propipeta</li>
+          <li>Pinzas para soporte</li>
+          <li>Soporte universal</li>
+          <li>1 matraz aforado</li>
+          <li>Cuchara o revolvedor</li>
+          <li>Mechero de alcohol</li>
+          <li>Trípode y rejilla</li>
+          <li>Termómetro</li>
+          <li>Probeta</li>
+          <li>Papel indicador de pH</li>
+          <li>Indicador Fenolftaleína (C20H14O4)</li>
+          <li>Soda cáustica (NaOH)</li>
+          <li>Agua destilada</li>
+          <li>3 muestras de bebidas gaseosas o energéticas</li>
+          <li>Bicarbonato de sodio</li>
+        </ul>
+      </div>
+
+      <div class="node">
+        <div class="title">Experimentación Parte 1: Medición de pH</div>
+        <ul>
+          <li>Colocar 10 mL de cada bebida en vasos distintos</li>
+          <li>Sumergir el papel indicador (sin tocarlo con las manos)</li>
+          <li>Dejar secar en superficie limpia</li>
+          <li>Registrar el pH indicado</li>
+        </ul>
+      </div>
+
+      <div class="node">
+        <div class="title">Experimentación Parte 2: Preparación de NaOH</div>
+        <ul>
+          <li>Preparar solución de NaOH 0,1 M en matraz</li>
+          <li>Calcular gramos según aforo</li>
+          <li>Disolver en agua destilada</li>
+        </ul>
+      </div>
+
+      <div class="node">
+        <div class="title">Desgasificación de Bebida</div>
+        <ul>
+          <li>Añadir 100 mL de la bebida en un vaso precipitado</li>
+          <li>Calentar brevemente usando mechero, trípode y rejilla</li>
+          <li>Llevar a 20°C o hasta eliminar burbujas</li>
+        </ul>
+      </div>
+
+      <div class="node">
+        <div class="title">Preparación para Titular</div>
+        <ul>
+          <li>Tomar 25 mL de la bebida calentada</li>
+          <li>Colocar en un vaso precipitado</li>
+          <li>Añadir 3 gotas de fenolftaleína</li>
+        </ul>
+      </div>
+
+      <div class="node">
+        <div class="title">Titulación</div>
+        <ul>
+          <li>Llenar la pipeta o jeringa con la solución de NaOH</li>
+          <li>Montar con pinzas el sistema</li>
+          <li>Añadir NaOH lentamente mientras se agita suavemente</li>
+          <li>Observar cambio a color rosado suave</li>
+          <li>Registrar el volumen gastado</li>
+        </ul>
+      </div>
+
+      <div class="node">
+        <div class="title">Repetición</div>
+        <ul>
+          <li>Repetir el proceso dos veces más por cada bebida</li>
+          <li>Repetir nuevamente utilizando bebida calentada a 70°C</li>
+        </ul>
+      </div>
+
+      <div class="node end">
+        <div class="title">Fin del práctico</div>
+      </div>
+
+    </main>
+
+    <footer>Diseño en tonos azules y blancos • Texto en negro</footer>
+  </div>
+</body>
+</html>
